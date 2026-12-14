@@ -1,0 +1,1322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Crumbs Bakery</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+ --dark:#291b24;
+ --pink:#e96d91;
+ --light:#fff5f7;
+ --cream:#fffaf1;
+ --gold:#e7ae58;
+ --muted:#766c72;
+}
+
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+ font-family:'DM Sans',sans-serif;
+ background:#fff;
+ color:var(--dark);
+}
+
+button,input,select,textarea {
+ font:inherit;
+}
+
+button { cursor:pointer; }
+
+header {
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:white;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:15px 6%;
+ box-shadow:0 3px 20px #30102012;
+}
+
+.logo {
+ font-family:'Playfair Display';
+ font-size:25px;
+ color:var(--pink);
+}
+
+.logo span { color:var(--dark); }
+
+nav {
+ display:flex;
+ gap:24px;
+ align-items:center;
+}
+
+nav a {
+ text-decoration:none;
+ color:var(--dark);
+ font-weight:700;
+ font-size:14px;
+}
+
+nav a:hover { color:var(--pink); }
+
+.cart-btn,.primary {
+ background:var(--pink);
+ color:white;
+ border:0;
+ border-radius:30px;
+ padding:12px 21px;
+ font-weight:700;
+}
+
+.cart-btn:hover,.primary:hover {
+ background:#cf4e76;
+}
+
+.hero {
+ min-height:570px;
+ padding:80px 8%;
+ display:flex;
+ align-items:center;
+ background:linear-gradient(90deg,#fff5f7 48%,#fff0e9);
+ gap:35px;
+ overflow:hidden;
+}
+
+.hero-text { flex:1; }
+
+.hero h1 {
+ font:800 clamp(42px,6vw,72px)/1.1 'Playfair Display';
+ margin:18px 0;
+}
+
+.hero h1 span { color:var(--pink); }
+
+.hero p {
+ color:var(--muted);
+ line-height:1.8;
+ max-width:500px;
+ margin-bottom:25px;
+}
+
+.hero img {
+ width:48%;
+ height:390px;
+ object-fit:cover;
+ border-radius:45% 45% 18px 18px;
+ box-shadow:0 20px 50px #5c233022;
+}
+
+.eyebrow {
+ color:var(--pink);
+ font-weight:800;
+ text-transform:uppercase;
+ letter-spacing:3px;
+ font-size:12px;
+}
+
+section { padding:75px 7%; }
+
+.section-head {
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.section-head h2 {
+ font:700 39px 'Playfair Display';
+ margin:10px;
+}
+
+.section-head p { color:var(--muted); }
+
+.features {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+ margin-top:-25px;
+ position:relative;
+}
+
+.feature {
+ background:white;
+ padding:24px;
+ border-radius:18px;
+ box-shadow:0 8px 30px #30102010;
+ text-align:center;
+}
+
+.feature b {
+ display:block;
+ margin:8px;
+}
+
+.feature span { font-size:26px; }
+
+.page {
+ display:none;
+ min-height:65vh;
+}
+
+.page.active { display:block; }
+
+.filters {
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:25px 0;
+}
+
+.filter {
+ border:1px solid #f0cbd6;
+ background:white;
+ padding:10px 18px;
+ border-radius:25px;
+ color:var(--dark);
+}
+
+.filter.active,.filter:hover {
+ background:var(--pink);
+ color:white;
+}
+
+.search {
+ display:block;
+ width:min(500px,100%);
+ margin:0 auto 25px;
+ padding:14px 18px;
+ border:1px solid #ead8df;
+ border-radius:30px;
+ outline:none;
+}
+
+.products {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:24px;
+}
+
+.product {
+ border-radius:20px;
+ overflow:hidden;
+ background:white;
+ box-shadow:0 8px 28px #30102012;
+ transition:.25s;
+}
+
+.product:hover { transform:translateY(-5px); }
+
+.product img {
+ width:100%;
+ height:205px;
+ object-fit:cover;
+ background:var(--light);
+}
+
+.product-info { padding:18px; }
+
+.product-info h3 {
+ font-size:18px;
+ margin-bottom:8px;
+}
+
+.product-info p {
+ color:var(--muted);
+ font-size:13px;
+ min-height:35px;
+}
+
+.price-line {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:14px 0;
+}
+
+.price {
+ color:var(--pink);
+ font-weight:800;
+ font-size:17px;
+}
+
+.tag {
+ font-size:11px;
+ background:#fff0f4;
+ color:#c34b70;
+ padding:6px 10px;
+ border-radius:20px;
+}
+
+/* STOCK DESIGN */
+
+.stock {
+ display:inline-block;
+ margin:10px 0 4px;
+ padding:7px 11px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:800;
+}
+
+.stock.available {
+ background:#e8f8ed;
+ color:#18743a;
+}
+
+.stock.out {
+ background:#ffe8e8;
+ color:#b42318;
+}
+
+.add {
+ width:100%;
+ border:0;
+ background:var(--dark);
+ color:white;
+ padding:11px;
+ border-radius:10px;
+ font-weight:700;
+}
+
+.add:hover { background:var(--pink); }
+
+.add:disabled {
+ background:#b9afb4;
+ cursor:not-allowed;
+ opacity:.8;
+}
+
+.cake-prices {
+ font-size:13px;
+ color:#66545d;
+ line-height:1.9;
+ margin:10px 0;
+}
+
+.cake-prices strong { color:var(--pink); }
+
+.price-table {
+ width:100%;
+ border-collapse:collapse;
+ background:white;
+ border-radius:15px;
+ overflow:hidden;
+ box-shadow:0 5px 25px #30102010;
+}
+
+.price-table th,.price-table td {
+ padding:16px;
+ text-align:left;
+ border-bottom:1px solid #f2e8eb;
+}
+
+.price-table th {
+ background:var(--dark);
+ color:white;
+}
+
+.price-table td:last-child {
+ color:var(--pink);
+ font-weight:800;
+}
+
+.panel {
+ max-width:850px;
+ margin:auto;
+ background:white;
+ padding:30px;
+ border-radius:22px;
+ box-shadow:0 8px 35px #30102012;
+}
+
+.form-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+}
+
+.field { margin-bottom:17px; }
+
+.field label {
+ display:block;
+ font-size:13px;
+ font-weight:700;
+ margin-bottom:8px;
+}
+
+.field input,.field select,.field textarea {
+ width:100%;
+ padding:13px;
+ border:1px solid #ead8df;
+ border-radius:10px;
+ outline:none;
+ background:white;
+}
+
+.field input:focus,.field select:focus,
+.field textarea:focus {
+ border-color:var(--pink);
+}
+
+.full { grid-column:1/-1; }
+
+.cart-list { margin:20px 0; }
+
+.cart-item {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 0;
+ border-bottom:1px solid #eee;
+ gap:10px;
+}
+
+.cart-item button {
+ border:0;
+ background:#ffe8ef;
+ padding:7px 10px;
+ border-radius:8px;
+}
+
+.total {
+ font-size:22px;
+ font-weight:800;
+ text-align:right;
+ margin:20px 0;
+ color:var(--pink);
+}
+
+.review-grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:20px;
+}
+
+.review {
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ box-shadow:0 5px 25px #30102010;
+}
+
+.stars {
+ color:#efa82e;
+ letter-spacing:3px;
+ margin:10px 0;
+}
+
+.review small { color:var(--muted); }
+
+footer {
+ background:var(--dark);
+ color:white;
+ padding:40px 7%;
+ text-align:center;
+}
+
+footer p {
+ color:#e8cbd5;
+ margin-top:10px;
+}
+
+.toast {
+ position:fixed;
+ bottom:25px;
+ right:25px;
+ background:var(--dark);
+ color:white;
+ padding:14px 22px;
+ border-radius:12px;
+ display:none;
+ z-index:200;
+}
+
+.empty {
+ text-align:center;
+ color:var(--muted);
+ padding:30px;
+}
+
+@media(max-width:750px) {
+ header {
+  flex-wrap:wrap;
+  gap:12px;
+ }
+
+ nav {
+  order:3;
+  width:100%;
+  overflow-x:auto;
+  padding:8px 0;
+  gap:18px;
+ }
+
+ .hero {
+  flex-direction:column;
+  padding:55px 7%;
+ }
+
+ .hero img {
+  width:100%;
+  height:280px;
+ }
+
+ .features { grid-template-columns:1fr; }
+
+ .form-grid { grid-template-columns:1fr; }
+
+ section { padding:55px 5%; }
+
+ .section-head h2 { font-size:31px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">Sweet <span>Crumbs</span> 🍰</div>
+
+ <nav>
+  <a href="#" onclick="showPage('home')">Home</a>
+  <a href="#" onclick="showPage('menu')">Menu</a>
+  <a href="#" onclick="showPage('prices')">Prices</a>
+  <a href="#" onclick="showPage('order')">Order</a>
+  <a href="#" onclick="showPage('reviews')">Reviews</a>
+ </nav>
+
+ <button class="cart-btn" onclick="showPage('order')">
+ 🛒 Cart (<span id="cartCount">0</span>)
+ </button>
+</header>
+
+<!-- HOME PAGE -->
+
+<main id="home" class="page active">
+
+ <div class="hero">
+  <div class="hero-text">
+   <div class="eyebrow">Freshly baked with love</div>
+
+   <h1>Life is better<br>with <span>sweet treats.</span></h1>
+
+   <p>
+    Discover delicious cakes, fresh breads, cookies
+    and tasty bakery snacks. Every bite is made with love!
+   </p>
+
+   <button class="primary" onclick="showPage('menu')">
+    Explore Our Menu →
+   </button>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1000"
+  alt="Chocolate celebration cake">
+ </div>
+
+ <section style="padding-top:55px">
+  <div class="features">
+
+   <div class="feature">
+    <span>🎂</span>
+    <b>Fresh Cakes</b>
+    <small>Made fresh for your celebrations</small>
+   </div>
+
+   <div class="feature">
+    <span>🥐</span>
+    <b>Daily Bakery</b>
+    <small>Fresh snacks every day</small>
+   </div>
+
+   <div class="feature">
+    <span>🚚</span>
+    <b>Easy Ordering</b>
+    <small>Choose items and place your order</small>
+   </div>
+
+  </div>
+ </section>
+
+ <section>
+  <div class="section-head">
+   <div class="eyebrow">Customer favourites</div>
+   <h2>Popular Treats</h2>
+   <p>Our most loved bakery products</p>
+  </div>
+
+  <div id="homeProducts" class="products"></div>
+
+  <div style="text-align:center;margin-top:30px">
+   <button class="primary" onclick="showPage('menu')">
+    View Full Menu
+   </button>
+  </div>
+ </section>
+
+</main>
+
+<!-- MENU PAGE -->
+
+<main id="menu" class="page">
+ <section>
+
+  <div class="section-head">
+   <div class="eyebrow">Made fresh every day</div>
+   <h2>Our Bakery Menu</h2>
+   <p>Choose your favourite cakes, snacks and desserts.</p>
+  </div>
+
+  <input class="search" id="search"
+  placeholder="🔍 Search cakes, snacks..."
+  oninput="renderMenu()">
+
+  <div class="filters">
+   <button class="filter active" onclick="setCategory('All',this)">All</button>
+   <button class="filter" onclick="setCategory('Cake',this)">Cakes</button>
+   <button class="filter" onclick="setCategory('Snack',this)">Snacks</button>
+   <button class="filter" onclick="setCategory('Bread',this)">Breads</button>
+   <button class="filter" onclick="setCategory('Dessert',this)">Desserts</button>
+   <button class="filter" onclick="setCategory('Drink',this)">Drinks</button>
+  </div>
+
+  <div id="menuProducts" class="products"></div>
+
+ </section>
+</main>
+
+<!-- PRICE PAGE -->
+
+<main id="prices" class="page">
+ <section>
+
+  <div class="section-head">
+   <div class="eyebrow">Clear and simple pricing</div>
+   <h2>Bakery Price List</h2>
+   <p>Cake slice prices and full cake prices are shown separately.</p>
+  </div>
+
+  <h3 style="margin:20px 0">🎂 Cake Prices</h3>
+
+  <div style="overflow-x:auto">
+   <table class="price-table">
+    <thead>
+     <tr>
+      <th>Cake Name</th>
+      <th>One Piece</th>
+      <th>Half Kg</th>
+      <th>Full 1 Kg</th>
+     </tr>
+    </thead>
+    <tbody id="cakePriceRows"></tbody>
+   </table>
+  </div>
+
+  <h3 style="margin:35px 0 20px">🥐 Snacks & Other Items</h3>
+
+  <div style="overflow-x:auto">
+   <table class="price-table">
+    <thead>
+     <tr>
+      <th>Product</th>
+      <th>Category</th>
+      <th>Price</th>
+     </tr>
+    </thead>
+    <tbody id="otherPriceRows"></tbody>
+   </table>
+  </div>
+
+  <p style="margin-top:20px;color:var(--muted);font-size:13px">
+   * Prices are sample demo prices. Update them according to your bakery's actual rates.
+  </p>
+
+ </section>
+</main>
+
+<!-- ORDER PAGE -->
+
+<main id="order" class="page">
+ <section>
+
+  <div class="section-head">
+   <div class="eyebrow">Your sweet selection</div>
+   <h2>Place Your Order</h2>
+   <p>Add products to your cart and enter your delivery details.</p>
+  </div>
+
+  <div class="panel">
+   <h3>🛒 Your Shopping Cart</h3>
+
+   <div id="cartItems" class="cart-list"></div>
+
+   <div class="total" id="grandTotal">Total: ₹0</div>
+
+   <hr style="border:0;border-top:1px solid #eee;margin:25px 0">
+
+   <h3 style="margin-bottom:20px">Customer Details</h3>
+
+   <form id="orderForm">
+    <div class="form-grid">
+
+     <div class="field">
+      <label>Full Name *</label>
+      <input id="customerName" required placeholder="Your name">
+     </div>
+
+     <div class="field">
+      <label>Phone Number *</label>
+      <input id="customerPhone" required type="tel"
+      pattern="[0-9]{10}" maxlength="10"
+      placeholder="10 digit mobile number">
+     </div>
+
+     <div class="field">
+      <label>Order Date *</label>
+      <input id="deliveryDate" required type="date">
+     </div>
+
+     <div class="field">
+      <label>Delivery Time</label>
+      <select id="deliveryTime">
+       <option>10:00 AM - 12:00 PM</option>
+       <option>12:00 PM - 2:00 PM</option>
+       <option>2:00 PM - 4:00 PM</option>
+       <option>4:00 PM - 6:00 PM</option>
+       <option>6:00 PM - 8:00 PM</option>
+      </select>
+     </div>
+
+     <div class="field full">
+      <label>Delivery Address *</label>
+      <textarea id="address" rows="3" required
+      placeholder="Enter your full address"></textarea>
+     </div>
+
+     <div class="field full">
+      <label>Special Instructions</label>
+      <textarea id="instructions" rows="2"
+      placeholder="Cake message, colour, flavour or other requests"></textarea>
+     </div>
+
+    </div>
+
+    <button class="primary" type="submit" style="width:100%">
+     Confirm Demo Order →
+    </button>
+
+   </form>
+
+   <div id="orderResult" style="margin-top:20px"></div>
+  </div>
+
+ </section>
+</main>
+
+<!-- REVIEWS PAGE -->
+
+<main id="reviews" class="page">
+ <section>
+
+  <div class="section-head">
+   <div class="eyebrow">Happy customers</div>
+   <h2>Customer Reviews</h2>
+   <p>What our customers say about Sweet Crumbs.</p>
+  </div>
+
+  <div class="review-grid" id="reviewList">
+
+   <div class="review">
+    <b>Priya S.</b>
+    <div class="stars">★★★★★</div>
+    <p>Beautiful cake and amazing taste. Perfect for birthdays!</p>
+    <small>Verified demo review</small>
+   </div>
+
+   <div class="review">
+    <b>Arun K.</b>
+    <div class="stars">★★★★★</div>
+    <p>Fresh puffs and delicious cookies. Great quality.</p>
+    <small>Verified demo review</small>
+   </div>
+
+   <div class="review">
+    <b>Meena R.</b>
+    <div class="stars">★★★★☆</div>
+    <p>Lovely bakery with many tasty options.</p>
+    <small>Verified demo review</small>
+   </div>
+
+  </div>
+
+  <div class="panel" style="margin-top:35px">
+   <h3>Write Your Review</h3>
+
+   <form id="reviewForm" style="margin-top:20px">
+
+    <div class="field">
+     <label>Your Name</label>
+     <input id="reviewName" required placeholder="Your name">
+    </div>
+
+    <div class="field">
+     <label>Your Rating</label>
+     <select id="reviewRating">
+      <option value="5">★★★★★ - Excellent</option>
+      <option value="4">★★★★☆ - Very Good</option>
+      <option value="3">★★★☆☆ - Good</option>
+      <option value="2">★★☆☆☆ - Average</option>
+      <option value="1">★☆☆☆☆ - Poor</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Your Comment</label>
+     <textarea id="reviewComment" required rows="3"
+     placeholder="Write your experience..."></textarea>
+    </div>
+
+    <button class="primary">Submit Review</button>
+
+   </form>
+  </div>
+
+ </section>
+</main>
+
+<footer>
+ <div class="logo" style="color:#ffabc3">
+  Sweet Crumbs Bakery 🍰
+ </div>
+ <p>Fresh Cakes • Tasty Snacks • Sweet Memories</p>
+ <p style="margin-top:15px">
+  © 2026 Sweet Crumbs Bakery. All rights reserved.
+ </p>
+ <p>Demo website - update with your real bakery contact details.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// PRODUCT DATA
+// Stock: Available or Out of Stock
+
+const products = [
+
+ {id:1,stock:"Available",name:"Chocolate Truffle Cake",cat:"Cake",piece:90,half:550,full:1000,price:90,unit:"piece",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700",desc:"Rich chocolate cream and soft sponge.",badge:"Bestseller"},
+
+ {id:2,stock:"Out of Stock",name:"Black Forest Cake",cat:"Cake",piece:80,half:500,full:900,price:80,unit:"piece",img:"https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=700",desc:"Chocolate sponge with cherries.",badge:"Popular"},
+
+ {id:3,stock:"Available",name:"Red Velvet Cake",cat:"Cake",piece:100,half:600,full:1100,price:100,unit:"piece",img:"https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?w=700",desc:"Soft red velvet with cream cheese."},
+
+ {id:4,stock:"Available",name:"Vanilla Cake",cat:"Cake",piece:70,half:450,full:800,price:70,unit:"piece",img:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700",desc:"Classic vanilla cream cake."},
+
+ {id:5,stock:"Out of Stock",name:"Strawberry Cake",cat:"Cake",piece:90,half:550,full:1000,price:90,unit:"piece",img:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700",desc:"Fresh strawberry flavour."},
+
+ {id:6,stock:"Available",name:"Butterscotch Cake",cat:"Cake",piece:80,half:500,full:900,price:80,unit:"piece",img:"https://images.unsplash.com/photo-1557925923-cd4648e211a0?w=700",desc:"Crunchy praline and creamy layers."},
+
+ {id:7,stock:"Available",name:"White Forest Cake",cat:"Cake",piece:90,half:550,full:1000,price:90,unit:"piece",img:"https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=700",desc:"White chocolate and fresh cream."},
+
+ {id:8,stock:"Out of Stock",name:"Mango Cake",cat:"Cake",piece:100,half:600,full:1100,price:100,unit:"piece",img:"https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=700",desc:"Sweet mango cream cake."},
+
+ {id:9,stock:"Available",name:"Chocolate Cupcake",cat:"Dessert",price:60,unit:"piece",img:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=700",desc:"Chocolate cupcake with frosting."},
+
+ {id:10,stock:"Out of Stock",name:"Blueberry Muffin",cat:"Dessert",price:70,unit:"piece",img:"https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=700",desc:"Soft muffin with blueberries."},
+
+ {id:11,stock:"Available",name:"Chocolate Brownie",cat:"Dessert",price:80,unit:"piece",img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700",desc:"Fudgy chocolate brownie."},
+
+ {id:12,stock:"Available",name:"Donut",cat:"Dessert",price:50,unit:"piece",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700",desc:"Fresh glazed sweet donut."},
+
+ {id:13,stock:"Available",name:"Cream Roll",cat:"Snack",price:35,unit:"piece",img:"https://www.elloras.in/cdn/shop/products/18CreamRoll02.jpg?v=1661011544?w=700",desc:"Light cream-filled roll."},
+
+ {id:14,stock:"Out of Stock",name:"Veg Puff",cat:"Snack",price:25,unit:"piece",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCpaGa5_KC3zuSiM6pZLLuIgav7NuYMdKTVsY0WB1dSDIWGJ56ICCEz5U&s=10?w=700",desc:"Crispy puff with vegetable filling."},
+
+ {id:15,stock:"Available",name:"Paneer Puff",cat:"Snack",price:35,unit:"piece",img:"https://www.secondrecipe.com/wp-content/uploads/2026/06/air-fryer-paneer-puffs.jpg?w=700",desc:"Flaky puff with paneer filling."},
+
+ {id:16,stock:"Available",name:"Chicken Puff",cat:"Snack",price:40,unit:"piece",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjmCjoO20yjegNBqUtOCZc-eCviyEFt842BE5Ch2SQbl8m9B9hZNG6gU&s=10?w=700",desc:"Golden crispy chicken puff."},
+
+ {id:17,stock:"Out of Stock",name:"Samosa",cat:"Snack",price:20,unit:"piece",img:"https://i0.wp.com/kitchenflavours.net/wp-content/uploads/2025/02/Paneer-Samosa.jpg?fit=666%2C999&ssl=1?w=700",desc:"Crispy potato-filled samosa."},
+
+ {id:18,stock:"Available",name:"Cheese Sandwich",cat:"Snack",price:70,unit:"piece",img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700",desc:"Toasted sandwich with cheese."},
+
+{id: 19,stock:"Available",name:"Chicken Sandwich",cat:"Snack",price:80,unit:"Piece",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREIorg7geeSPuayMExfoPx7YtK3gXgTwN3z8QrfRBKgoq7UoCxIev5s74&s=10                w=700",desc:"Toasted sandwich with chicken."},
+ {id:20,stock:"Available",name:"Ege Sandwich",cat:"Snack",price:60,unit:"Piece",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRHa5rqaqaCHKhlvdHH5N_2kgfPW2DI0NVhALM85wxmsHGVCw8fuJ0Jl5r&s=10 ,w=700",desc:"Toasted sandwich with ege."},
+
+ {id:21,stock:"Available",name:"Butter Croissant",cat:"Bread",price:65,unit:"piece",img:"https://baitlehem.com/cdn/shop/files/ChatGPTImageFeb11_2026_01_20_43PM.png?v=1770788837&width=3840?w=700",desc:"Buttery and flaky croissant."},
+
+ {id:22,stock:"Out of Stock",name:"Milk Bread",cat:"Bread",price:55,unit:"pack",img:"https://www.tashasartisanfoods.com/blog/wp-content/uploads/2023/10/Best-Condensed-Milk-Bread-Rolls-Soft-Fluffy-12-FEATURE.jpeg?w=700",desc:"Soft and fresh milk bread."},
+
+ {id:23,stock:"Available",name:"Garlic Bread",cat:"Bread",price:90,unit:"pack",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwS_laaT37HPYeP9aNeN1P2xtwzJu7wxpBsl29eLBfTQ&s=10?w=700",desc:"Toasted bread with garlic butter."},
+
+ {id:24,stock:"Available",name:"Cold Coffee",cat:"Drink",price:90,unit:"glass",img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700",desc:"Chilled creamy coffee."},
+
+ {id:25,stock:"Out of Stock",name:"Chocolate Milkshake",cat:"Drink",price:110,unit:"glass",img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700",desc:"Thick chocolate milkshake."},
+
+ {id:26,stock:"Available",name:"Fresh Lime Juice",cat:"Drink",price:40,unit:"glass",img:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=700",desc:"Refreshing lime juice."}
+
+];
+
+let category = "All";
+
+let cart = JSON.parse(localStorage.getItem("sweetCart") || "[]");
+
+// PAGE NAVIGATION
+
+function showPage(id) {
+
+ document.querySelectorAll(".page").forEach(p => {
+  p.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(id === "order") renderCart();
+
+}
+
+// PRODUCT CARD
+
+function productCard(p) {
+
+ let cake = p.cat === "Cake";
+
+ return `
+ <div class="product">
+
+  <img src="${p.img}" alt="${p.name}"
+  loading="lazy"
+  onerror="this.src='https://placehold.co/600x400/fff0f4/9b4967?text=Sweet+Crumbs'">
+
+  <div class="product-info">
+
+   <span class="tag">${p.badge || p.cat}</span>
+
+   <h3 style="margin-top:10px">${p.name}</h3>
+
+   <p>${p.desc}</p>
+
+   <span class="stock ${p.stock === "Available" ? "available" : "out"}">
+    Stock: ${p.stock}
+   </span>
+
+   ${cake ? `
+    <div class="cake-prices">
+     One piece: <strong>₹${p.piece}</strong><br>
+     Half kg: <strong>₹${p.half}</strong><br>
+     Full 1 kg: <strong>₹${p.full}</strong>
+    </div>
+   ` : `
+    <div class="price-line">
+     <span class="price">₹${p.price}</span>
+     <small>per ${p.unit}</small>
+    </div>
+   `}
+
+   ${cake ? `
+    <select id="size${p.id}"
+    style="width:100%;padding:10px;border:1px solid #eee;border-radius:8px;margin-bottom:10px">
+
+     <option value="${p.piece}">One Piece - ₹${p.piece}</option>
+     <option value="${p.half}">Half Kg - ₹${p.half}</option>
+     <option value="${p.full}">Full 1 Kg - ₹${p.full}</option>
+
+    </select>
+   ` : ""}
+
+   <button class="add"
+   onclick="addToCart(${p.id})"
+   ${p.stock !== "Available" ? "disabled" : ""}>
+
+    ${p.stock === "Available" ? "Add to Cart +" : "Out of Stock"}
+
+   </button>
+
+  </div>
+ </div>
+ `;
+}
+
+// SHOW MENU
+
+function renderMenu() {
+
+ let search = document.getElementById("search").value.toLowerCase();
+
+ let filtered = products.filter(p =>
+  (category === "All" || p.cat === category) &&
+  (p.name.toLowerCase().includes(search) ||
+   p.cat.toLowerCase().includes(search))
+ );
+
+ document.getElementById("menuProducts").innerHTML =
+ filtered.length
+ ? filtered.map(productCard).join("")
+ : '<div class="empty">No products found.</div>';
+
+}
+
+// CATEGORY FILTER
+
+function setCategory(cat,btn) {
+
+ category = cat;
+
+ document.querySelectorAll(".filter").forEach(b => {
+  b.classList.remove("active");
+ });
+
+ btn.classList.add("active");
+
+ renderMenu();
+
+}
+
+// HOME PRODUCTS
+
+function renderHome() {
+
+ document.getElementById("homeProducts").innerHTML =
+ products.slice(0,4).map(productCard).join("");
+
+}
+
+// PRICE LIST
+
+function renderPrices() {
+
+ document.getElementById("cakePriceRows").innerHTML =
+ products.filter(p => p.cat === "Cake").map(p => `
+  <tr>
+   <td>${p.name}</td>
+   <td>₹${p.piece}</td>
+   <td>₹${p.half}</td>
+   <td>₹${p.full}</td>
+  </tr>
+ `).join("");
+
+ document.getElementById("otherPriceRows").innerHTML =
+ products.filter(p => p.cat !== "Cake").map(p => `
+  <tr>
+   <td>${p.name}</td>
+   <td>${p.cat}</td>
+   <td>₹${p.price} / ${p.unit}</td>
+  </tr>
+ `).join("");
+
+}
+
+// ADD TO CART
+
+function addToCart(id) {
+
+ let p = products.find(x => x.id === id);
+
+ if(!p || p.stock !== "Available") {
+  toast("Sorry, this product is out of stock.");
+  return;
+ }
+
+ let sizeSelect = document.getElementById("size" + id);
+
+ let price = sizeSelect ? Number(sizeSelect.value) : p.price;
+
+ let size = sizeSelect
+  ? (price === p.piece ? "One Piece" :
+     price === p.half ? "Half Kg" : "Full 1 Kg")
+  : p.unit;
+
+ let key = id + "-" + size;
+
+ let item = cart.find(x => x.key === key);
+
+ if(item) {
+  item.qty++;
+ } else {
+  cart.push({
+   key,
+   id,
+   name:p.name,
+   size,
+   price,
+   qty:1
+  });
+ }
+
+ saveCart();
+
+ toast(p.name + " added to cart!");
+
+}
+
+// SAVE CART
+
+function saveCart() {
+
+ localStorage.setItem("sweetCart",JSON.stringify(cart));
+
+ document.getElementById("cartCount").textContent =
+ cart.reduce((s,x) => s + x.qty,0);
+
+ renderCart();
+
+}
+
+// SHOW CART
+
+function renderCart() {
+
+ let box = document.getElementById("cartItems");
+
+ if(!cart.length) {
+
+  box.innerHTML =
+  '<div class="empty">Your cart is empty. Visit the Menu page to add items.</div>';
+
+ } else {
+
+  box.innerHTML = cart.map((x,i) => `
+   <div class="cart-item">
+
+    <div>
+     <b>${x.name}</b><br>
+     <small>${x.size} · ₹${x.price} each</small>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px">
+
+     <button onclick="changeQty(${i},-1)">−</button>
+
+     <b>${x.qty}</b>
+
+     <button onclick="changeQty(${i},1)">+</button>
+
+     <b>₹${x.price*x.qty}</b>
+
+     <button onclick="removeItem(${i})">✕</button>
+
+    </div>
+
+   </div>
+  `).join("");
+
+ }
+
+ document.getElementById("grandTotal").textContent =
+ "Total: ₹" + cart.reduce((s,x) => s + x.price*x.qty,0);
+
+}
+
+// CHANGE QUANTITY
+
+function changeQty(i,n) {
+
+ cart[i].qty += n;
+
+ if(cart[i].qty <= 0) {
+  cart.splice(i,1);
+ }
+
+ saveCart();
+
+}
+
+// REMOVE ITEM
+
+function removeItem(i) {
+
+ cart.splice(i,1);
+
+ saveCart();
+
+}
+
+// MESSAGE
+
+function toast(message) {
+
+ let t = document.getElementById("toast");
+
+ t.textContent = message;
+
+ t.style.display = "block";
+
+ setTimeout(() => {
+  t.style.display = "none";
+ },2300);
+
+}
+
+// ORDER FORM
+
+document.getElementById("orderForm").addEventListener("submit",function(e) {
+
+ e.preventDefault();
+
+ if(cart.length === 0) {
+  toast("Please add products to your cart first.");
+  return;
+ }
+
+ let total = cart.reduce((s,x) => s + x.price*x.qty,0);
+
+ let order = {
+
+  number:"SC" + Date.now().toString().slice(-8),
+
+  name:document.getElementById("customerName").value,
+
+  phone:document.getElementById("customerPhone").value,
+
+  date:document.getElementById("deliveryDate").value,
+
+  time:document.getElementById("deliveryTime").value,
+
+  address:document.getElementById("address").value,
+
+  items:cart,
+
+  total
+
+ };
+
+ let orders = JSON.parse(localStorage.getItem("sweetOrders") || "[]");
+
+ orders.push(order);
+
+ localStorage.setItem("sweetOrders",JSON.stringify(orders));
+
+ document.getElementById("orderResult").innerHTML = `
+
+  <div style="background:#effaf1;padding:20px;border-radius:12px">
+
+   <h3 style="color:green">✓ Demo Order Placed!</h3>
+
+   <p>Order Number: <b>${order.number}</b></p>
+
+   <p>Customer: ${order.name}</p>
+
+   <p>Total: <b>₹${total}</b></p>
+
+   <p>Delivery date: ${order.date}</p>
+
+   <p style="margin-top:10px">
+    This is a demo confirmation. No real payment or bakery notification has been made.
+   </p>
+
+  </div>
+ `;
+
+ cart = [];
+
+ saveCart();
+
+ this.reset();
+
+});
+
+// CUSTOMER REVIEWS
+
+document.getElementById("reviewForm").addEventListener("submit",function(e) {
+
+ e.preventDefault();
+
+ let name = document.getElementById("reviewName").value;
+
+ let rating = Number(document.getElementById("reviewRating").value);
+
+ let comment = document.getElementById("reviewComment").value;
+
+ let reviews = JSON.parse(localStorage.getItem("sweetReviews") || "[]");
+
+ reviews.push({name,rating,comment});
+
+ localStorage.setItem("sweetReviews",JSON.stringify(reviews));
+
+ renderReviews();
+
+ this.reset();
+
+ toast("Thank you for your review!");
+
+});
+
+// DISPLAY REVIEWS
+
+function renderReviews() {
+
+ let saved = JSON.parse(localStorage.getItem("sweetReviews") || "[]");
+
+ let box = document.getElementById("reviewList");
+
+ box.innerHTML += saved.map(r => `
+  <div class="review">
+
+   <b>${escapeHTML(r.name)}</b>
+
+   <div class="stars">
+    ${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}
+   </div>
+
+   <p>${escapeHTML(r.comment)}</p>
+
+   <small>Customer review</small>
+
+  </div>
+ `).join("");
+
+}
+
+// HTML SECURITY
+
+function escapeHTML(s) {
+
+ return String(s).replace(/[&<>"']/g,c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+
+}
+
+// DELIVERY DATE
+
+let today = new Date();
+
+let localDate = new Date(
+ today.getTime() - today.getTimezoneOffset()*60000
+).toISOString().split("T")[0];
+
+document.getElementById("deliveryDate").min = localDate;
+
+document.getElementById("deliveryDate").value = localDate;
+
+// START WEBSITE
+
+renderHome();
+renderMenu();
+renderPrices();
+renderCart();
+renderReviews();
+
+</script>
+
+</body>
+</html>
